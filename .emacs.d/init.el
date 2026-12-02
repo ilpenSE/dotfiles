@@ -7,6 +7,7 @@
         ("org"   . "https://orgmode.org/elpa/")))
 (package-initialize)
 
+;; Setup environment
 (set-language-environment "English")
 (setenv "LANG" "en_US.UTF-8")
 (setenv "LC_ALL" "en_US.UTF-8")
@@ -14,22 +15,12 @@
       explicit-shell-file-name "/bin/zsh")
 (setq system-messages-locale "en_US.UTF-8")
 (setq system-time-locale "en_US.UTF-8")
-(setq warning-minimum-level :emergency)
 
 ;;; theme package
-(use-package gruber-darker-theme
-  :ensure t
-  :config
-  (load-theme 'gruber-darker t))
+(use-package gruber-darker-theme :ensure t)
 
-;; Force compilation mode buffer to be bottom because
-;; some weird nerds at GNU decided to make compilation buffer to appear left
-(add-to-list 'display-buffer-alist
-             '("\\*compilation\\*"
-               (display-buffer-reuse-window display-buffer-in-side-window)
-               (side . bottom)
-               (slot . 0)
-               (window-height . 0.5)))
+; load catppuccin theme maybe use
+(use-package catppuccin-theme :ensure t)
 
 ;;; visuals
 (set-face-attribute 'default nil
@@ -43,6 +34,7 @@
 (menu-bar-mode -1)
 (tool-bar-mode -1)
 (scroll-bar-mode -1)
+(tab-bar-mode -1)
 (global-whitespace-mode 0)
 (electric-indent-mode -1)
 (setq auto-revert-verbose nil
@@ -50,6 +42,10 @@
       inhibit-startup-screen t
       inhibit-startup-message t
       initial-scratch-message nil
+      compile-command ""
+      split-window-preferred-direction 'vertical
+      split-width-threshold nil
+      warning-minimum-level :emergency
       initial-buffer-choice "~/programming")
 (setq-default abbrev-mode nil)
 (add-hook 'after-change-major-mode-hook
@@ -90,6 +86,7 @@
   :custom
   (company-idle-delay 0.2)
   (company-minimum-prefix-length 2)
+  (company-global-minibuffer nil)
   (company-frontends '(company-preview-if-just-one-frontend))
   (company-backends '(company-dabbrev-code company-keywords company-files)))
 
