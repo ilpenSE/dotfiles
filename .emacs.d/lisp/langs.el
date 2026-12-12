@@ -136,6 +136,7 @@
   :hook ((js-ts-mode . flycheck-mode)
          (typescript-ts-mode . flycheck-mode)
          (tsx-ts-mode . flycheck-mode)))
+(global-set-key (kbd "C-x !") 'flymake-goto-next-error)
 
 ; eglot
 (use-package eglot
