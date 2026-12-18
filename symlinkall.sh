@@ -16,6 +16,8 @@ files=(
   ".local/bin/setup_cc"
   ".tmux.conf"
   "startup.sh"
+  "system-cleanup.sh"
+  "system-upgrade.sh"
 )
 
 # Is verbose checking
